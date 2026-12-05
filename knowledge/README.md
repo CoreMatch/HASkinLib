@@ -10,7 +10,7 @@ self-hosting and maintenance.
   record decisions, their costs, and the evidence behind them.
 - **They do not define externally visible behavior.** External behavior
   (API paths, request/response shapes, error codes) is defined by
-  [Armorial Contract](https://github.com/CoreMatch/HA-Contract) — in particular
+  [Armorial Contract](https://github.com/CoreMatch/MC-Contract) — in particular
   `docs/api/openapi/haskinlib-business.yaml`, `docs/api/README.md` and
   `docs/api/error-codes.md`.
 - If an entry here conflicts with Armorial Contract, **fix the entry, not the
@@ -44,6 +44,6 @@ self-hosting and maintenance.
 | [0006](./0006-delete-semantics-force-file-removal.md) | Delete semantics: forced file removal | Accepted | `POST /texture/delete` removes the caller's DB row and force-deletes the on-disk PNG and WebP even when other users reference the same hash. |
 | [0007](./0007-contract-status-and-missing-yaml-handling.md) | Contract status and missing-YAML handling | Accepted | The external contract is Armorial Contract's `haskinlib-business.yaml`, rebuilt from the implementation; while a contract file is missing, code + [`archive/skinlib-api.md`](./archive/skinlib-api.md) are the implementation reference, and gaps are fixed in Armorial Contract, not here. |
 
-`archive/` holds historical snapshots migrated back from HA-Contract
+`archive/` holds historical snapshots migrated back from MC-Contract
 (`archive/docs/HASkinLib/`: `ROOT_README.md`, `skinlib-api.md`) on 2026-11-07
 (source: HA-Contract@bab2a05): read-only reference material, may be stale.

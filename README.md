@@ -21,7 +21,7 @@ It pairs MySQL storage with OAuth2-protected user operations and has no Redis de
 
 - [Skin library API](docs/skinlib-api.md) — local interface reference
 - [Armorial Wiki](https://wiki.mcnb.dev/) — ecosystem documentation
-- [Armorial API Contracts](https://github.com/CoreMatch/HA-Contract) — ecosystem API contracts
+- [Armorial API Contracts](https://github.com/CoreMatch/MC-Contract) — ecosystem API contracts
 
 ## Limits
 

@@ -441,7 +441,7 @@ curl "http://127.0.0.1:2701/texture/pull/e3b0c44298fc1c149afbf4c8996fb92427ae41e
 ## 5. 获取个人材质列表
 
 > **状态（2026-11-12）**：作者决定该接口属于正式契约面，已登记于
-> HA-Contract `docs/api/openapi/haskinlib-business.yaml`（1.1.0），并接入
+> MC-Contract `docs/api/openapi/haskinlib-business.yaml`（1.1.0），并接入
 > 双向防漂移与字段级比对。`data` 为对象 `{uid, items[]}`，`items` 按
 > `id desc` 排序。
 

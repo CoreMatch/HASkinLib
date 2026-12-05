@@ -34,7 +34,7 @@ whether disk cleanup is reference-counted or forced.
 - Constraint: any future reference-counted cleanup must also consider that
   HRPAuth-Yggdrasil-API serves the same files from its own storage view
   (see [0005](./0005-division-of-labor-with-skinproxy-and-yggdrasil.md)).
-- The external error contract for this route lives in HA-Contract
+- The external error contract for this route lives in MC-Contract
   (`haskinlib-business.yaml` / error-codes); this entry records the
   internal semantics decision only.
 

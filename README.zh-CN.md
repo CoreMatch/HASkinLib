@@ -21,7 +21,7 @@ Armorial Skin Library 是 Armorial 生态的皮肤与披风库，为需要上传
 
 - [皮肤库 API](docs/skinlib-api.md) — 本地接口参考
 - [Armorial Wiki](https://wiki.mcnb.dev/) — 生态文档
-- [Armorial API Contracts](https://github.com/CoreMatch/HA-Contract) — 生态 API 契约
+- [Armorial API Contracts](https://github.com/CoreMatch/MC-Contract) — 生态 API 契约
 
 ## 限制
 

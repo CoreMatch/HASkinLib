@@ -28,7 +28,7 @@ preview rendering**:
   texture (see [0006](./0006-delete-semantics-force-file-removal.md)).
 - `GET /profile/textures` — authenticated per-user listing. Part of the
   contract surface (author decision 2026-11-12); registered in
-  HA-Contract `haskinlib-business.yaml` 1.1.0.
+  MC-Contract `haskinlib-business.yaml` 1.1.0.
 
 It owns its own MySQL tables (`hasl_texture_list_skin`,
 `hasl_texture_list_cape`) and its own on-disk storage directories. It does
@@ -40,13 +40,13 @@ sessions, and does not talk to Minecraft clients directly.
 - Costs: gallery listing uses `FIND_IN_SET` tag filtering on a varchar
   column (no tag index), fine at current scale but a known limit.
 - `GET /profile/textures` is contract surface (author decision 2026-11-12);
-  it is covered by HA-Contract's route-drift and field-level checks like the
+  it is covered by MC-Contract's route-drift and field-level checks like the
   other routes, so external changes to it are drift-gated.
 - Constraint: anything Minecraft-protocol-facing belongs to
   HRPAuth-Yggdrasil-API / HASkinProxy, not here; adding Yggdrasil routes
   here would violate this boundary.
 - The external path/response definitions for these routes live in
-  HA-Contract (`/home/lnb/Desktop/HA/HA-Contract/docs/api/openapi/haskinlib-business.yaml`);
+  MC-Contract (`/home/lnb/Desktop/HA/MC-Contract/docs/api/openapi/haskinlib-business.yaml`);
   this entry only records the internal scope decision.
 
 ## Evidence
@@ -59,10 +59,12 @@ sessions, and does not talk to Minecraft clients directly.
 - Tag filtering via `FIND_IN_SET`: `controllers/list_preview_controller.go::querySkinPreviewItems`,
   `controllers/list_preview_controller.go::queryCapePreviewItems`.
 - `/profile/textures` contract status: `docs/skinlib-api.md:L10-L10 fp=0885fe64` (listed
-  without a shelved marker) and `docs/skinlib-api.md:L443-L446 fp=958fe983` (status note
+  without a shelved marker) and `docs/skinlib-api.md:L443-L446 fp=6bb76ef1` (status note
   recording the 2026-11-12 decision); route registered at
   `main.go::GetMyTextures`. The earlier "temporarily shelved" marker and the
   pending-author-confirmation gap were removed when the author confirmed the
-  endpoint belongs in the contract (HA-Contract `haskinlib-business.yaml`
+  endpoint belongs in the contract (MC-Contract `haskinlib-business.yaml`
   1.1.0).
-- Positioning as HA-Contract skin-library component: `README.md:L3-L3 fp=729b6ac1 ~ 本项目是 HA-Contract 的皮肤库服务组件。`.
+- Positioning as the ecosystem skin-library component: the pre-rewrite README said so at
+  `README.md:L3-L3 @ 9db59b9`; the slimmed README describes the library itself at
+  `README.md:L7-L7 fp=083fbfca`.

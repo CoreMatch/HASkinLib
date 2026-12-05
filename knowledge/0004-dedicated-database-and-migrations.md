@@ -68,4 +68,4 @@ standard, standalone migration chain.**
   column `previewfile`).
 - Cupbearer template uses `${DB_NAME}`: repo HA-Cupbearer
   (@ `657bcb88`),
-  [xref] `/home/lnb/Desktop/HA/maintanance/HA-Cupbearer/deploy/config/haskinlib.yaml.tmpl:L3-L9 @ 657bcb88`.
+  [xref] `/home/lnb/Desktop/HA/maintanance/Cupbearer/deploy/config/haskinlib.yaml.tmpl:L3-L9 @ 657bcb88`.
