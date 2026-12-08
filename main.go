@@ -3,6 +3,7 @@ package main
 import (
 	"log"
 	"net/http"
+	"os"
 
 	"github.com/gin-gonic/gin"
 	"github.com/lnb/HRPAuth-Backend-Go/config"
@@ -17,6 +18,12 @@ func main() {
 	}
 
 	config.Load()
+	if id, secret := os.Getenv("HASKINLIB_CLIENT_ID"), os.Getenv("HASKINLIB_CLIENT_SECRET"); id != "" || secret != "" {
+		if id == "" || secret == "" {
+			log.Fatal("HASKINLIB_CLIENT_ID and HASKINLIB_CLIENT_SECRET must be supplied together")
+		}
+		config.AppConfig.CoreAPI.ClientID, config.AppConfig.CoreAPI.ClientSecret = id, secret
+	}
 	database.Init()
 
 	if err := startupCtrl.EnsureMigrations(); err != nil {
