@@ -1,0 +1,46 @@
+# HASkinLib 交付配置（grail ci）。
+# 本仓声明自身的构建配方与运行需求；生产拓扑、依赖顺序与退役意图见环境清单
+# ../../maintanance/Cupbearer/deploy/environments/production.yaml（路径按 HA 工作区
+# 的分组目录布局；单仓 CI 需把 CoreMatch/Cupbearer 检出到同一相对位置）。
+# 令牌只从环境变量读取，秘密不进本文件（见 Grail README）。
+projects:
+  hasl:
+    repo: .
+    git_repo: CoreMatch/HASkinLib
+    service_id: haskinlib
+    grail_project: hasl
+    channel: ci
+    build:
+      # 本仓 CI 目前只有构建步骤，没有 vet/test；此处不声明检查，避免引入
+      # 未经本仓验证过的门禁。
+      check: []
+      build:
+        - 'CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o ./build/hasl .'
+      platforms: [linux-amd64]
+      artifacts:
+        - {resource: hasl, path: build/hasl, platform: linux-amd64}
+    depends_on: []
+    desired:
+      manager: aapanel
+      install_root: /www/wwwroot/sl
+      work_dir: ""
+      binary_name: hasl
+      panel_name: haskinlib
+      ports:
+        - {name: http, port: 2701}
+      domains: []
+      health: {kind: http, target: /health, expect_status: 200}
+      config_refs: [config.yaml]
+    migrations: []
+    constraints:
+      baseline: ""
+      change_scope: [binary]
+      required_capabilities: [read, modify, start, recover]
+      verification: ["health /health 200", "smoke texture-listpreview"]
+      approval_required: false
+environments:
+  production:
+    grail_base_url: http://www.lan:2780
+    cupbearer_base_url: http://www.lan:2700
+    env_manifest: ../../maintanance/Cupbearer/deploy/environments/production.yaml
+    platform: linux-amd64
