@@ -61,6 +61,14 @@ facts:
   static_assets: ""
 
 baremetal:
+  # 受保护路径（契约 1.19.0 / 规格 §9 D4「project-declared files and directories」）：
+  # 交付物替换前捕获为基线快照，相对安装根 /www/wwwroot/sl。口径 = facts.config
+  # 声明的配置 + facts.data_dirs 的顶层目录（data 整树含 textures/previews，
+  # 服务后续往里加文件不必改声明）。祖先已声明时子项自动去重。
+  # 不纳入：current/、releases/、incoming/、.cupbearer*（编排器自有布局与记账）。
+  protected_paths:
+    - config.yaml
+    - data
   process:
     manager: aapanel
     # 守卫纳管（orchestration.panel_guard.enabled 时生效）：面板项目名沿用
