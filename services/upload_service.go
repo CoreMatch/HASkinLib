@@ -79,6 +79,12 @@ func (s *TextureUploadService) UploadTexture(input UploadTextureInput) (*models.
 		return nil, false, fmt.Errorf("failed to generate texture preview: %w", err)
 	}
 
+	unlock, err := lockTextureStorage()
+	if err != nil {
+		return nil, false, err
+	}
+	defer unlock()
+
 	if saveErr := saveTextureFile(hash, fileData); saveErr != nil {
 		return nil, false, saveErr
 	}
